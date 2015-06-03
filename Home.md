@@ -4,14 +4,14 @@
 ###Data :
 We are going to use the data under data/pagecounts
 You can download [here](http://d12yw77jruda6f.cloudfront.net/training-downloads.zip)
-
+`val file=sc.textFile("hdfs://localhost:8020/mnt/omega/pagecounts/")`
 ####1. Count number of entries in the file?
-`>//load data file from hdfs
+>//load data file from hdfs
 >val file=sc.textFile("hdfs://localhost:8020/mnt/omega/pagecounts/")
 >//slip the file content by "\n"
 >val entries=file.flatMap(line=>line.split("\n"))
 >//get the count of no of lines present in the file
->entries.count`
+>entries.count
 
 ####2. Create histogram of pages per language (the 2nd column), i.e. how many pages in each language there is?
 >//from step 1.
